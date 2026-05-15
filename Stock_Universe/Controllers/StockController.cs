@@ -96,7 +96,7 @@ namespace Stock_Universe.Controllers
             return View(stock);
         }
 
-        //stock details
+        //stock details page
         public async Task<IActionResult> Details(int? id)
         {
             if (id==null)
