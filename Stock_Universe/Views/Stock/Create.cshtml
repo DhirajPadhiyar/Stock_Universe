@@ -1,0 +1,106 @@
+﻿@model Stock_Universe.Models.Stock
+
+@{
+    ViewData["Title"] = "Add Stock";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow p-4">
+
+        <h2 class="mb-4 stock">Add Stock</h2>
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <form asp-action="Create" method="post">
+
+            <div class="row fontweight">
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Symbol" class="form-label"></label>
+
+                    <input asp-for="Symbol" class="form-control" />
+
+                    <span asp-validation-for="Symbol" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CompanyName" class="form-label"></label>
+
+                    <input asp-for="CompanyName" class="form-control" />
+
+                    <span asp-validation-for="CompanyName" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CurrentPrice" class="form-label"></label>
+
+                    <input asp-for="CurrentPrice"
+                           class="form-control" />
+
+                    <span asp-validation-for="CurrentPrice" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="DayHigh" class="form-label"></label>
+
+                    <input asp-for="DayHigh"
+                           class="form-control" />
+
+                    <span asp-validation-for="DayHigh" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="DayLow" class="form-label"></label>
+
+                    <input asp-for="DayLow"
+                           class="form-control" />
+
+                    <span asp-validation-for="DayLow" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Volume" class="form-label"></label>
+
+                    <input asp-for="Volume"
+                           class="form-control" />
+
+                    <span asp-validation-for="Volume" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label asp-for="Sector" class="form-label"></label>
+
+                    <input asp-for="Sector"
+                           class="form-control" />
+
+                    <span asp-validation-for="Sector" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="mt-3" style="text-align:center">
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Save Stock
+                </button>&nbsp;&nbsp;
+
+                <a asp-action="Index"
+                       class="btn btn-secondary">
+                    Back
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

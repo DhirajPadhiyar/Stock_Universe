@@ -1,0 +1,82 @@
+﻿@model IEnumerable<Stock_Universe.Models.Stock>
+
+@{
+    ViewData["Title"] = "Stocks";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Stocks List</h1>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Add Stock
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover table-striped shadow-sm index">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Symbol</th>
+                <th>Company</th>
+                <th>Price</th>
+                <th>High</th>
+                <th>Low</th>
+                <th>Volume</th>
+                <th>Sector</th>
+                <th width="220">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Symbol</td>
+                        <td>@item.CompanyName</td>
+                        <td>₹ @item.CurrentPrice</td>
+                        <td>₹ @item.DayHigh</td>
+                        <td>₹ @item.DayLow</td>
+                        <td>@item.Volume</td>
+                        <td>@item.Sector</td>
+
+                        <td>
+                            <a asp-action="Edit"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="Details"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-info btn-sm">
+                                Details
+                            </a>
+
+                            <a asp-action="Delete"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-center text-muted">
+                        No stocks available.
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
